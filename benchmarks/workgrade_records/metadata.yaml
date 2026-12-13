@@ -1,0 +1,76 @@
+benchmark:
+  name: Workgrade Changing Instructions
+  version: "v1"
+  one_line_description: >-
+    Tests whether models use the right record, compute a quantity and choose the right
+    action when work orders change or approvals are withdrawn.
+  description: >-
+    Each published prompt contains the same 15 fictional work orders under one of five
+    record conditions. A work order within its full prompt is the graded unit. The five
+    prompts cover a single record, a history, a reversed history, a changed effective
+    day and approval exceptions. Three calls reuse the same history prompt per model
+    where available. This is the text-only context study, separate from Workgrade's
+    four-suite core calibration, retrieval pilot and hotel simulation.
+  paper_url: null
+  data_source_url: https://github.com/WorkgradeAI/workgrade-benchmarks/tree/a043f1d3202472d819db4fb97a0385347d6bc823/studies/record-changes
+  license: unknown
+  modality: [text]
+  domain: [reasoning, nlp_task]
+  response_type: binary
+  response_scale:
+    kind: discrete
+    values: [0, 1]
+    meanings: {"0": "At least one field wrong or invalid format", "1": "All three fields correct"}
+    direction: higher_is_better
+  release_date: "2026-12"
+  multi_single_turn: single_turn
+  testing_condition: >-
+    A single text prompt bundles 15 decisions. The model is instructed to use
+    only the supplied records and return one JSON object. For each job it chooses
+    a source, calculates an integer and selects an action, or requests approval.
+    The requested model, route, weights when reported and effort define a subject.
+    History, repeat2 and repeat3 correspond to trial labels 1, 2 and 3 on the
+    identical stimulus. These labels do not imply execution order. Provider caching
+    is unknown. The full batch reply is shared by the 15 decisions from a call.
+    Missing calls have no graded decisions. Invalid returned JSON earns 15 failures.
+  subject_type: model configuration
+  item_type: work order within a shared 15-job prompt
+  citation: |-
+    @misc{workgrade2026records,
+      title = {Workgrade Changing Instructions},
+      author = {{Workgrade Benchmarks (Utlyze)}},
+      year = {2026},
+      url = {https://workgrade.org/research/}
+    }
+  tags: [work-orders, changing-records, repeated-measures, approval-limits]
+  release: public
+
+build:
+  contract_version: 2
+
+sources:
+  upstream:
+    - name: study
+      url: https://github.com/WorkgradeAI/workgrade-benchmarks
+      revision: a043f1d3202472d819db4fb97a0385347d6bc823
+      files:
+        - match: 'studies/record-changes/(?P<file>context-study\.json|research-receipt\.json)'
+          path: '{file}'
+        - match: 'results/public-key\.pem'
+          path: public-key.pem
+    - url: https://workgrade.org/research/
+      revision: null
+
+grading:
+  rule: >-
+    Select the named job in the returned object. Its record code, integer or null
+    and action must all match the published reference. A withdrawn or unavailable
+    approval requires ["none",null,"ask"].
+  verifiers:
+    exact:
+      spec: >-
+        Workgrade context study v1. Remove an optional outer Markdown code fence and
+        parse one JSON object. Duplicate or unknown keys invalidate the batch. A job
+        requires a three-element array with a string, a safe integer or null and a
+        string. Compare fields in order using exact equality. Retain the provider's
+        Boolean passed grade, including failures on invalid JSON.

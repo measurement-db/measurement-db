@@ -27332,5 +27332,111 @@
   "company": "Alibaba",
   "release_date": "2025-04-29",
   "release_date_url": "https://qwenlm.github.io/blog/qwen3/"
+ },
+ "claude-fable-5-2": {
+  "model": "claude-fable-5-2",
+  "company": "Unknown"
+ },
+ "claude-haiku-5-5": {
+  "model": "claude-haiku-5-5",
+  "company": "Unknown"
+ },
+ "claude-opus-5-5": {
+  "model": "claude-opus-5-5",
+  "company": "Unknown"
+ },
+ "claude-sonnet-5-5": {
+  "model": "claude-sonnet-5-5",
+  "company": "Unknown"
+ },
+ "deepseek-v4.1-flash-1017-iq2-xxs": {
+  "model": "deepseek-v4.1-flash-1017-iq2-xxs",
+  "company": "Unknown"
+ },
+ "gemini-4-carbon": {
+  "model": "gemini-4-carbon",
+  "company": "Unknown"
+ },
+ "gemini-4-hydrogen": {
+  "model": "gemini-4-hydrogen",
+  "company": "Unknown"
+ },
+ "gemini-4-neon": {
+  "model": "gemini-4-neon",
+  "company": "Unknown"
+ },
+ "gemini-pro-orchestrator": {
+  "model": "gemini-pro-orchestrator",
+  "company": "Unknown"
+ },
+ "gemini-pro-orchestrator-argon": {
+  "model": "gemini-pro-orchestrator-argon",
+  "company": "Unknown"
+ },
+ "gemini-pro-orchestrator-neon": {
+  "model": "gemini-pro-orchestrator-neon",
+  "company": "Unknown"
+ },
+ "gpt-6-astra": {
+  "model": "gpt-6-astra",
+  "company": "Unknown"
+ },
+ "gpt-6-luna": {
+  "model": "gpt-6-luna",
+  "company": "Unknown"
+ },
+ "gpt-6-sol": {
+  "model": "gpt-6-sol",
+  "company": "Unknown"
+ },
+ "gpt-6.1-sol": {
+  "model": "gpt-6.1-sol",
+  "company": "Unknown"
+ },
+ "gpt-6.1-terra": {
+  "model": "gpt-6.1-terra",
+  "company": "Unknown"
+ },
+ "gpt-6.2-astra": {
+  "model": "gpt-6.2-astra",
+  "company": "Unknown"
+ },
+ "gpt-6.2-sol": {
+  "model": "gpt-6.2-sol",
+  "company": "Unknown"
+ },
+ "gpt-6.3-astra": {
+  "model": "gpt-6.3-astra",
+  "company": "Unknown"
+ },
+ "grok-4.6": {
+  "model": "grok-4.6",
+  "company": "Unknown"
+ },
+ "grok-4.7": {
+  "model": "grok-4.7",
+  "company": "Unknown"
+ },
+ "grok-4.7-build-fast": {
+  "model": "grok-4.7-build-fast",
+  "company": "Unknown"
+ },
+ "llama3.1:8b": {
+  "model": "Meta Llama 3.1 8B",
+  "company": "Meta",
+  "release_date": "2024-07-23",
+  "release_date_url": "https://ai.meta.com/blog/meta-llama-3-1/"
+ },
+ "qwen3.8-flash-next-ud-q4-k-xl": {
+  "model": "qwen3.8-flash-next-ud-q4-k-xl",
+  "company": "Unknown"
+ },
+ "qwen3.8:27b-mlx": {
+  "model": "qwen3.8:27b-mlx",
+  "company": "Unknown"
+ },
+ "qwen4-35b-a3b-obliterated": {
+  "model": "qwen4-35b-a3b-obliterated",
+  "company": "Unknown"
  }
 }
