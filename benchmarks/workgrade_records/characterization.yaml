@@ -1,0 +1,81 @@
+format_version: 1
+tables:
+  benchmarks:
+    rows: 1
+    logical_sha256: 94d898c4656cf0fd364560bb65ea4139d6f00d6a88a71ffcc8378ca86562186c
+  items:
+    rows: 75
+    logical_sha256: 6466e6b109cdacd170857f4f2024a9f8de9c13d3071d76fe45b99d04c80e44bf
+  responses:
+    rows: 3075
+    logical_sha256: d329ba11148b5898b18bb251f6a68ea1651cc97487d1f577ed0851e91e17169d
+  subjects:
+    rows: 30
+    logical_sha256: ddabe2690d0df4ff3066a069525db78a5cafc79324094ea9f151781a737fbaa0
+  traces:
+    rows: 3075
+    logical_sha256: 149a41a69b5d8e1e5812a6d98d13e4b603b560692ab4237ed0f7012b9f5c3cd4
+source_claims:
+  planned:
+    kind: count
+    origin: reported
+    source: https://github.com/WorkgradeAI/workgrade-benchmarks/blob/a043f1d3202472d819db4fb97a0385347d6bc823/studies/record-changes/context-study.json
+    locator: totals.planned
+    scope: All seven call slots for each of the 30 requested configurations in the text-only context study.
+    expected: 210
+  returned:
+    kind: count
+    origin: reported
+    source: https://github.com/WorkgradeAI/workgrade-benchmarks/blob/a043f1d3202472d819db4fb97a0385347d6bc823/studies/record-changes/context-study.json
+    locator: totals.returned
+    scope: Calls with a returned answer, including invalid output. Each yields 15 decisions.
+    expected: 205
+  missing:
+    kind: count
+    origin: reported
+    source: https://github.com/WorkgradeAI/workgrade-benchmarks/blob/a043f1d3202472d819db4fb97a0385347d6bc823/studies/record-changes/context-study.json
+    locator: totals.missing
+    scope: Calls with no returned answer. No decision rows are created for these.
+    expected: 5
+  decisions:
+    kind: count
+    origin: reported
+    source: https://github.com/WorkgradeAI/workgrade-benchmarks/blob/a043f1d3202472d819db4fb97a0385347d6bc823/studies/record-changes/context-study.json
+    locator: totals.decisions
+    scope: All work orders in returned calls, including repeated histories and formatting failures.
+    expected: 3075
+  exact:
+    kind: count
+    origin: reported
+    source: https://github.com/WorkgradeAI/workgrade-benchmarks/blob/a043f1d3202472d819db4fb97a0385347d6bc823/studies/record-changes/context-study.json
+    locator: totals.exact
+    scope: Decisions with an exact match of record, amount and action within that response.
+    expected: 2786
+  format_errors:
+    kind: count
+    origin: reported
+    source: https://github.com/WorkgradeAI/workgrade-benchmarks/blob/a043f1d3202472d819db4fb97a0385347d6bc823/studies/record-changes/context-study.json
+    locator: totals.format_errors
+    scope: Individual decisions affected by a format failure, already included in incorrect decisions.
+    expected: 135
+  complete_triples:
+    kind: count
+    origin: reported
+    source: https://github.com/WorkgradeAI/workgrade-benchmarks/blob/a043f1d3202472d819db4fb97a0385347d6bc823/studies/record-changes/README.md
+    locator: What the study counted, third bullet after the table
+    scope: Configurations with three returned answers on an identical history prompt at the same effort.
+    expected: 29
+  changed_scores:
+    kind: count
+    origin: reported
+    source: https://github.com/WorkgradeAI/workgrade-benchmarks/blob/a043f1d3202472d819db4fb97a0385347d6bc823/studies/record-changes/README.md
+    locator: What the study counted, third bullet after the table
+    scope: Configurations where the number correct differs across the three returned history answers.
+    expected: 5
+  changed_decisions:
+    kind: count
+    origin: reported
+    source: https://github.com/WorkgradeAI/workgrade-benchmarks/blob/a043f1d3202472d819db4fb97a0385347d6bc823/studies/record-changes/README.md
+    locator: What the study counted, third bullet after the table
+    scope: Configuration and job pairs with both a pass and a fail across the three returned history answers.
+    expected: 7
